@@ -35,11 +35,11 @@ const d={}; let step=0;
 const biz=()=>d.who==="Nina biashara";
 const T=(k,sw,en,extra={})=>({k,sw,en,...extra});
 const PRICES={
- "Website ya portfolio":{launch:150000,normal:250000,usd:150},
- "Website ya biashara":{launch:300000,normal:450000,usd:300},
- "Duka la mtandaoni":{launch:700000,normal:1000000},
- "Mfumo wa biashara (stoo, mauzo, invoice)":{launch:800000,normal:1500000,usd:800},
- "App ya simu au mfumo mkubwa":{from:2500000},
+ "Website ya portfolio":{inc:"website ya ukurasa mmoja ya kuonyesha kazi zako (one-page portfolio)",launch:150000,normal:250000,usd:150},
+ "Website ya biashara":{inc:"website ya biashara ya kurasa takriban 5 (business website, about 5 pages)",launch:300000,normal:450000,usd:300},
+ "Duka la mtandaoni":{inc:"duka la mtandaoni (online shop)",launch:700000,normal:1000000},
+ "Mfumo wa biashara (stoo, mauzo, invoice)":{inc:"mfumo rahisi wa stoo, mauzo na invoice (simple business system)",launch:800000,normal:1500000,usd:800},
+ "App ya simu au mfumo mkubwa":{inc:"app ya simu au mfumo mkubwa (mobile app or larger system)",from:2500000},
  "Sina uhakika, nishauri":{}
 };
 function steps(){
@@ -63,14 +63,15 @@ const tzs=n=>"TZS "+n.toLocaleString("en-US");
 function quote(){
  const p=PRICES[biz()?d.app:"Website ya portfolio"], local=d.country==="Tanzania";
  let main,note="";
- if(local&&p.launch){main=tzs(p.launch);note="Ofa ya wateja 3 wa kwanza. Bei ya kawaida: kuanzia "+tzs(p.normal)+". (Launch offer for the first 3 clients.)"}
+ if(local&&p.launch){main=tzs(p.launch);note="Ofa kwa wateja 3 wa kwanza watakaolipa malipo ya awali: huduma ile ile kwa bei ya chini. Bei ya kawaida: kuanzia "+tzs(p.normal)+". Matunzo ya kila mwezi hayamo kwenye bei hii. (Launch offer for the first 3 clients who pay a deposit. Same service at a lower price; monthly maintenance not included.)"}
  else if(local&&p.from){main=tzs(p.from);note="Bei kamili baada ya mazungumzo. (Exact quote after we talk.)"}
  else if(!local&&p.usd){main="$"+p.usd}
  else main="Tutakupa bei baada ya mazungumzo";
  const starts=main.startsWith("TZS")||main.startsWith("$");
  let care="";
  if(d.care&&d.care.startsWith("Ndiyo")) care=local?"Matunzo: "+tzs(30000)+" kwa mwezi (ofa), kawaida kuanzia "+tzs(50000)+".":"Bei ya matunzo tutakubaliana. (Maintenance quoted separately.)";
- return {main:(starts?"Kuanzia ":"")+main,note,care};
+ const scope=p.inc?"Bei hii ni ya kuanzia kwa "+p.inc+" tu. Vipengele vya ziada vina bei yake; bei kamili tutakubaliana kabla ya kuanza. (Starting price for this service only. Extra features are quoted separately.)":"";
+ return {main:(starts?"Kuanzia ":"")+main,note,care,scope};
 }
 function summary(){
  const rows=[["Mteja",d.who]];
@@ -87,6 +88,7 @@ function render(){
  if(s.result){
   const q=quote();
   f.append(el("h1",{textContent:"Bei yako"}),el("p",{className:"en",textContent:"Your starting price"}),el("div",{className:"price",textContent:q.main}));
+  if(q.scope) f.append(el("p",{textContent:q.scope}));
   if(q.note) f.append(el("p",{textContent:q.note}));
   if(q.care) f.append(el("p",{textContent:q.care}));
   f.append(el("p",{className:"en",textContent:"Malipo 50% kabla ya kuanza, 50% kabla ya kukabidhi. Domain na hosting hulipwa tofauti. Marekebisho mara 2 yamo. (50% upfront, domain and hosting separate, 2 rounds of changes included.)"}));
@@ -109,6 +111,7 @@ function render(){
  const row=el("div",{className:"row"});
  if(step) row.append(el("button",{type:"button",textContent:"← Rudi",onclick:()=>{save(s);step--;render()}}));
  row.append(el("button",{type:"submit",className:"go",textContent:step===all.length-2?"Ona bei →":"Endelea →"}));
+ if(s.fields.some(x=>x.k==="phone")) f.append(el("p",{className:"en",id:"privacy",textContent:"Faragha: taarifa zako hazihifadhiwi kwenye website hii. Zinatumwa kwa AlbisnessTz kupitia WhatsApp pale tu unapobonyeza send, na zinatumika kuandaa bei na kuwasiliana nawe. Ukitaka zifutwe, niambie. (Privacy: this site does not store your answers. They reach AlbisnessTz only when you press send in WhatsApp, and are used to prepare your quote and contact you. Ask any time to have them deleted.)"}));
  f.append(el("p",{className:"err",id:"err",role:"alert"}),row);
 }
 function save(s){s.fields.forEach(x=>{const v=f.elements[x.k]?.value.trim();d[x.k]=v||""})}
