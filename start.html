@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anza Mradi Wako | AlbisnessTz</title>
+<meta name="description" content="Jibu maswali machache upate bei ya website au mfumo wako. Answer a few questions to get your price.">
+<style>
+:root{color-scheme:dark;--bg:#0b0f17;--card:#151b2a;--line:#2b344a;--text:#f5f7fb;--muted:#aab3c8;--a:#6e7dff;--b:#8d5cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}a{color:#45d4ff}
+.bar{height:6px;background:var(--line);border-radius:9px;margin:20px 0}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+h1{font-size:1.4rem;margin:0 0 4px}.en{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+label{display:block;margin:14px 0 6px;font-weight:600}label small{display:block;color:var(--muted);font-weight:400}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;cursor:pointer;font-weight:600}
+.opt input{width:auto;margin-top:5px}.opt:has(input:checked){border-color:var(--a);background:#1d2440}
+.row{display:flex;gap:10px;margin-top:22px}button,.btn{flex:1;padding:14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font:700 1rem system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.go{border:0;background:linear-gradient(135deg,var(--a),var(--b))}
+.err{color:#ff9c9c;min-height:1.5em;margin:10px 0 0}
+.price{font-size:2rem;font-weight:800;margin:6px 0}dl{margin:18px 0}dt{color:var(--muted);font-size:.85rem}dd{margin:0 0 10px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← AlbisnessTz</a>
+<div class="bar"><i id="bar"></i></div>
+<form id="f" class="card" novalidate></form>
+<noscript><p>Tafadhali wasiliana nami <a href="https://wa.me/255756215162">WhatsApp</a>.</p></noscript>
+</main>
+<script>
+const PHONE="255756215162";
+const d={}; let step=0;
+const biz=()=>d.who==="Nina biashara";
+const T=(k,sw,en,extra={})=>({k,sw,en,...extra});
+const PRICES={
+ "Website ya portfolio":{launch:150000,normal:250000,usd:150},
+ "Website ya biashara":{launch:300000,normal:450000,usd:300},
+ "Duka la mtandaoni":{launch:700000,normal:1000000},
+ "Mfumo wa biashara (stoo, mauzo, invoice)":{launch:800000,normal:1500000,usd:800},
+ "App ya simu au mfumo mkubwa":{from:2500000},
+ "Sina uhakika, nishauri":{}
+};
+function steps(){
+ const first={sw:"Tuanze: wewe ni nani?",en:"Let's start: which describes you?",fields:[T("who","","",{radio:[["Nina biashara","I own a business"],["Nahitaji portfolio binafsi","I need a personal portfolio"]]})]};
+ if(!d.who) return [first,{},{},{},{}];
+ const contact={sw:"Tutawasilianaje?",en:"Your contact details",fields:[T("name","Jina lako","Your name"),T("phone","Namba ya simu / WhatsApp","Phone number",{type:"tel"}),T("email","Email (si lazima)","Email, optional",{type:"email",opt:1})]};
+ const place=[T("country","Uko wapi?","Where are you?",{select:["Tanzania","Nje ya Tanzania / Outside Tanzania"]}),T("address","Anwani (mji, mtaa)","Address: city, area")];
+ const when=T("when","Unahitaji lini?","When do you need it?",{select:["Haraka iwezekanavyo / As soon as possible","Ndani ya mwezi 1 / Within 1 month","Miezi 2–3 / In 2–3 months","Bado napanga / Still planning"]});
+ const care=T("care","Unahitaji matunzo ya kila mwezi?","Monthly maintenance?",{select:["Hapana / No","Ndiyo / Yes"]});
+ if(biz()) return [first,
+  {sw:"Tueleze kuhusu biashara yako",en:"About your business",fields:[T("bname","Jina la biashara","Business name"),T("btype","Aina ya biashara","Type of business",{select:["Duka / Retail shop","Jumla / Wholesale","Chakula au mgahawa / Food or restaurant","Hoteli au utalii / Hotel or tourism","Shule au mafunzo / School or training","Huduma / Services","Kanisa, NGO au kikundi / Church, NGO or group","Nyingine / Other"]}),T("does","Mnajishughulisha na nini?","What do you sell or do?",{area:1}),...place]},
+  {sw:"Unataka nini?",en:"What would you like?",fields:[T("app","","",{radio:[["Website ya biashara","Business website, about 5 pages"],["Duka la mtandaoni","Online shop"],["Mfumo wa biashara (stoo, mauzo, invoice)","Simple business system: stock, sales, invoices"],["App ya simu au mfumo mkubwa","Mobile app or larger system"],["Sina uhakika, nishauri","Not sure, advise me"]]}),T("needs","Ungependa ifanye nini?","What should it do for you?",{area:1}),when,care]},
+  contact,{result:1}];
+ return [first,
+  {sw:"Tueleze kuhusu wewe",en:"About you",fields:[T("job","Kazi au taaluma yako","Your job or profession"),T("does","Ujuzi au huduma zako","Your skills or services",{area:1}),...place]},
+  {sw:"Portfolio yako",en:"Your portfolio",fields:[T("needs","Ungependa ionyeshe nini?","What should it show?",{area:1}),when,care]},
+  contact,{result:1}];
+}
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const tzs=n=>"TZS "+n.toLocaleString("en-US");
+function quote(){
+ const p=PRICES[biz()?d.app:"Website ya portfolio"], local=d.country==="Tanzania";
+ let main,note="";
+ if(local&&p.launch){main=tzs(p.launch);note="Ofa ya wateja 3 wa kwanza. Bei ya kawaida: kuanzia "+tzs(p.normal)+". (Launch offer for the first 3 clients.)"}
+ else if(local&&p.from){main=tzs(p.from);note="Bei kamili baada ya mazungumzo. (Exact quote after we talk.)"}
+ else if(!local&&p.usd){main="$"+p.usd}
+ else main="Tutakupa bei baada ya mazungumzo";
+ const starts=main.startsWith("TZS")||main.startsWith("$");
+ let care="";
+ if(d.care&&d.care.startsWith("Ndiyo")) care=local?"Matunzo: "+tzs(30000)+" kwa mwezi (ofa), kawaida kuanzia "+tzs(50000)+".":"Bei ya matunzo tutakubaliana. (Maintenance quoted separately.)";
+ return {main:(starts?"Kuanzia ":"")+main,note,care};
+}
+function summary(){
+ const rows=[["Mteja",d.who]];
+ if(biz()) rows.push(["Biashara",d.bname],["Aina",d.btype],["Huduma",d.app]); else rows.push(["Taaluma",d.job],["Huduma","Website ya portfolio"]);
+ rows.push(["Shughuli / ujuzi",d.does],["Mahitaji",d.needs],["Nchi",d.country],["Anwani",d.address],["Muda",d.when],["Matunzo",d.care],["Jina",d.name],["Simu",d.phone]);
+ if(d.email) rows.push(["Email",d.email]);
+ return rows;
+}
+const f=document.getElementById("f");
+function render(){
+ const all=steps(), s=all[step];
+ f.replaceChildren();
+ document.getElementById("bar").style.width=(step+1)/all.length*100+"%";
+ if(s.result){
+  const q=quote();
+  f.append(el("h1",{textContent:"Bei yako"}),el("p",{className:"en",textContent:"Your starting price"}),el("div",{className:"price",textContent:q.main}));
+  if(q.note) f.append(el("p",{textContent:q.note}));
+  if(q.care) f.append(el("p",{textContent:q.care}));
+  f.append(el("p",{className:"en",textContent:"Malipo 50% kabla ya kuanza, 50% kabla ya kukabidhi. Domain na hosting hulipwa tofauti. Marekebisho mara 2 yamo. (50% upfront, domain and hosting separate, 2 rounds of changes included.)"}));
+  const dl=el("dl"); summary().forEach(([a,b])=>dl.append(el("dt",{textContent:a}),el("dd",{textContent:b}))); f.append(dl);
+  const msg=["Habari AlbisnessTz, nataka kufanya kazi na wewe.",...summary().map(r=>r.join(": ")),"Bei niliyoona: "+q.main,q.care].filter(Boolean).join("\n");
+  f.append(el("p",{textContent:"Bonyeza hapa chini, kisha bonyeza send kwenye WhatsApp ili nipokee maombi yako. (Press send in WhatsApp so I receive your request.)"}));
+  f.append(el("div",{className:"row"},el("button",{type:"button",textContent:"← Rudi",onclick:()=>{step--;render()}}),el("a",{className:"btn go",id:"send",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener",textContent:"Tuma WhatsApp"})));
+  return;
+ }
+ f.append(el("h1",{textContent:s.sw}),el("p",{className:"en",textContent:s.en}));
+ s.fields.forEach(x=>{
+  if(x.radio){x.radio.forEach(([v,en])=>{const i=el("input",{type:"radio",name:x.k,value:v,checked:d[x.k]===v});f.append(el("label",{className:"opt"},i,el("span",{},v,el("small",{textContent:en}))))});return}
+  f.append(el("label",{htmlFor:x.k},x.sw,el("small",{textContent:x.en})));
+  let i;
+  if(x.select){i=el("select",{},el("option",{value:"",textContent:"Chagua / Choose"}),...x.select.map(v=>el("option",{value:v,textContent:v})))}
+  else if(x.area)i=el("textarea",{rows:3,maxLength:300});
+  else i=el("input",{type:x.type||"text",maxLength:100});
+  i.id=i.name=x.k;i.value=d[x.k]||"";f.append(i);
+ });
+ const row=el("div",{className:"row"});
+ if(step) row.append(el("button",{type:"button",textContent:"← Rudi",onclick:()=>{save(s);step--;render()}}));
+ row.append(el("button",{type:"submit",className:"go",textContent:step===all.length-2?"Ona bei →":"Endelea →"}));
+ f.append(el("p",{className:"err",id:"err",role:"alert"}),row);
+}
+function save(s){s.fields.forEach(x=>{const v=f.elements[x.k]?.value.trim();d[x.k]=v||""})}
+f.onsubmit=e=>{
+ e.preventDefault();const s=steps()[step];if(!s.fields)return;save(s);
+ const bad=s.fields.find(x=>!x.opt&&!d[x.k]);
+ let m=bad?"Tafadhali jaza sehemu zote. (Please complete all fields.)":"";
+ if(!m&&s.fields.some(x=>x.k==="phone")&&d.phone.replace(/\D/g,"").length<9)m="Namba ya simu si sahihi. (Check your phone number.)";
+ if(m){document.getElementById("err").textContent=m;return}
+ step++;render();scrollTo(0,0);
+};
+render();
+</script>
+</body>
+</html>
