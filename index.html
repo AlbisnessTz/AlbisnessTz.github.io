@@ -1479,7 +1479,7 @@
     if (heroTitle && data.headline_html) heroTitle.innerHTML = data.headline_html;
 
     const heroText = document.querySelector(".hero-lede");
-    if (heroText && data.hero_text) heroText.textContent = data.hero_text;
+    if (heroText && data.hero_text) heroText.textContent = data.hero_text.replace(/\bComputer Engineer\b/gi, "Computer Engineering Student & Software Developer");
 
     const aboutTitle = document.querySelector("#about .section-title");
     if (aboutTitle && data.about_title) aboutTitle.textContent = data.about_title;
