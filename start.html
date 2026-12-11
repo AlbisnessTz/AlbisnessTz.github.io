@@ -96,7 +96,7 @@ function render(){
   const dl=el("dl"); summary().forEach(([a,b])=>dl.append(el("dt",{textContent:a}),el("dd",{textContent:b}))); f.append(dl);
   const msg=["Habari AlbisnessTz, nataka kufanya kazi na wewe.",...summary().map(r=>r.join(": ")),"Bei niliyoona: "+q.main,q.care].filter(Boolean).join("\n");
   f.append(el("p",{textContent:"Bonyeza hapa chini, kisha bonyeza send kwenye WhatsApp ili nipokee maombi yako. (Press send in WhatsApp so I receive your request.)"}));
-  f.append(el("div",{className:"row"},el("button",{type:"button",textContent:"← Rudi",onclick:()=>{step--;render()}}),el("a",{className:"btn go",id:"send",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener",textContent:"Tuma WhatsApp"})));
+  f.append(el("div",{className:"row"},el("button",{type:"button",textContent:"← Rudi",onclick:()=>{step--;render()}}),el("a",{className:"btn go",id:"send",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener",textContent:"Tuma WhatsApp",onclick:()=>{setTimeout(()=>{location.href="thank-you.html"},1200)}})));
   return;
  }
  f.append(el("h1",{textContent:s.sw}),el("p",{className:"en",textContent:s.en}));
