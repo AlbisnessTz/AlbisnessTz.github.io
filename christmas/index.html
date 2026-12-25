@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b0a">
+<meta name="description" content="A Christmas and New Year greeting from Mr. Al Business TZ.">
+<title>Merry Christmas & Happy New Year | Mr. Al Business TZ</title>
+<style>
+:root{color-scheme:dark;--gold:#f7d77b;--green:#1b8b58;--red:#d94a54}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#030807;color:#fff;font-family:Georgia,'Times New Roman',serif}
+body{overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#143b2c 0%,#071611 42%,#020605 100%)}
+#sky,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:1}#snow{z-index:3}
+.scene{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px 26px;text-align:center;isolation:isolate}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#e9d18b;margin:2px 0 12px}
+h1{font-size:clamp(31px,8vw,62px);line-height:1.02;margin:0;color:#ffe6a2;text-shadow:0 0 12px #f6c85a,0 0 32px #c88c25;letter-spacing:.015em}
+.sub{font-size:clamp(14px,3.7vw,19px);color:#f5e8c7;margin:10px 0 0;letter-spacing:.08em}
+.tree-wrap{position:relative;width:min(78vw,330px);height:min(54vh,440px);min-height:300px;margin:3px auto 0;filter:drop-shadow(0 0 22px #0b9b5d55)}
+.star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:39px;color:#ffe99b;text-shadow:0 0 8px #fff2ad,0 0 25px #ffc83e;z-index:5;animation:starPulse 1.8s infinite alternate}
+@keyframes starPulse{to{filter:brightness(1.7);transform:translateX(-50%) scale(1.16)}}
+.tree{position:absolute;inset:37px 0 0}
+.branch{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #12633e;filter:drop-shadow(0 0 8px #1ab66a66)}
+.b1{top:0;--w:44px;--h:85px;border-bottom-color:#1a8651}
+.b2{top:45px;--w:77px;--h:112px;border-bottom-color:#147345}
+.b3{top:105px;--w:111px;--h:130px;border-bottom-color:#105e39}
+.b4{top:175px;--w:145px;--h:145px;border-bottom-color:#0c4d31}
+.trunk{position:absolute;top:310px;left:50%;transform:translateX(-50%);width:30px;height:42px;background:linear-gradient(90deg,#633a1e,#a66a34,#4c2b18);border-radius:3px}
+.garland{position:absolute;left:50%;width:82%;height:72%;top:8%;transform:translateX(-50%);border-bottom:3px solid #f2d57a;border-radius:0 0 50% 50%;filter:drop-shadow(0 0 5px #ffdb6a)}
+.garland.g2{top:27%;width:95%;height:67%}.garland.g3{top:48%;width:100%;height:55%}
+.light{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 7px 3px var(--c);animation:twinkle var(--d) infinite alternate}
+@keyframes twinkle{from{opacity:.4;transform:scale(.72)}to{opacity:1;transform:scale(1.35)}}
+.ornament{position:absolute;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#ffdc83 12%,var(--c) 48%,#5a171b 100%);box-shadow:0 0 12px var(--c)}
+.message{max-width:570px;margin:2px auto 0;padding:0 8px}
+.message p{font:15px/1.65 Arial,sans-serif;color:#f5f0df;margin:10px auto}
+.signature{font-size:20px;color:#ffe29a;margin-top:15px;text-shadow:0 0 12px #d99a35}
+.footer{font:10px Arial,sans-serif;letter-spacing:.24em;color:#c5b98e;margin-top:15px;text-transform:uppercase}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+button{border:1px solid #e7c76f;background:linear-gradient(135deg,#f3d783,#b77a28);color:#172016;border-radius:999px;padding:11px 18px;font:700 11px Arial,sans-serif;letter-spacing:.12em;cursor:pointer;box-shadow:0 0 18px #d9a33b44}
+button.secondary{background:#10271d;color:#f7e5ad;border-color:#9c8148}
+.cover{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,#17412e 0%,#07130e 62%,#020504 100%);transition:opacity .9s,visibility .9s}
+.cover.hidden{opacity:0;visibility:hidden}
+.envelope{width:min(92vw,420px);padding:36px 24px;border:1px solid #d6b85f88;border-radius:22px;background:linear-gradient(145deg,#0e251b,#07100c);box-shadow:0 0 60px #d2a34522,inset 0 0 30px #d2a3450b;text-align:center}
+.envelope .mini{font-size:45px;filter:drop-shadow(0 0 12px #f8d36c)}
+.envelope h2{font-size:30px;color:#ffe5a0;margin:13px 0 8px;text-shadow:0 0 16px #d9a63d}
+.envelope p{font:14px/1.6 Arial,sans-serif;color:#e8dfc7;margin:0 0 22px}
+@media(max-height:720px){.tree-wrap{height:42vh;min-height:260px}.b4{top:150px}.trunk{top:280px}.message p{font-size:13px;margin:6px auto}.footer{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="snow"></canvas>
+<div class="cover" id="cover">
+ <div class="envelope">
+  <div class="mini">🎄</div>
+  <div class="eyebrow">A little festive surprise</div>
+  <h2>You're Invited!</h2>
+  <p>A special Christmas and New Year wish, wrapped with love, light and gratitude.</p>
+  <button id="openBtn">OPEN YOUR CHRISTMAS SURPRISE ✨</button>
+ </div>
+</div>
+<main class="scene">
+ <div class="eyebrow">A season of love • hope • new beginnings</div>
+ <h1>Merry Christmas</h1>
+ <div class="sub">& Happy New Year 2027</div>
+ <div class="tree-wrap" aria-label="Glowing decorated Christmas tree">
+  <div class="star">★</div><div class="tree">
+   <div class="branch b1"></div><div class="branch b2"></div><div class="branch b3"></div><div class="branch b4"></div>
+   <div class="garland"></div><div class="garland g2"></div><div class="garland g3"></div>
+   <div class="trunk"></div>
+   <span class="ornament" style="--c:#e74d5b;top:48px;left:47%"></span><span class="ornament" style="--c:#f5d36c;top:112px;left:28%"></span><span class="ornament" style="--c:#e74d5b;top:132px;left:65%"></span><span class="ornament" style="--c:#6bd9ff;top:190px;left:17%"></span><span class="ornament" style="--c:#f5d36c;top:208px;left:49%"></span><span class="ornament" style="--c:#e74d5b;top:235px;left:77%"></span><span class="ornament" style="--c:#f5d36c;top:270px;left:34%"></span><span class="ornament" style="--c:#6bd9ff;top:278px;left:62%"></span>
+   <div id="lights"></div>
+  </div>
+ </div>
+ <section class="message">
+  <p>Mr. Al Business TZ wishes you and your loved ones a <strong>Merry Christmas and a prosperous New Year 2027!</strong></p>
+  <p>May this season fill your heart with peace, your home with happiness, and your days with love. May the coming year bring fresh opportunities, good health, meaningful success and countless reasons to smile.</p>
+  <p>Thank you for being part of the journey. May your dreams grow brighter and your blessings multiply. Here's to new beginnings, beautiful memories and a wonderful year ahead!</p>
+  <div class="signature">With warm wishes,<br><strong>Mr. Al Business TZ</strong></div>
+ </section>
+ <div class="actions"><button class="secondary" id="soundBtn">♫ PLAY FESTIVE CHIMES</button><button class="secondary" id="againBtn">↻ REPLAY FIREWORKS</button></div>
+ <div class="footer">Celebrate • Believe • Shine</div>
+</main>
+<script>
+const lights=document.getElementById('lights');
+for(let i=0;i<34;i++){const el=document.createElement('i');el.className='light';el.style.left=(12+Math.random()*76)+'%';el.style.top=(8+Math.random()*80)+'%';el.style.setProperty('--c',['#ffe28a','#ff5364','#70e8ff','#ffffff'][i%4]);el.style.setProperty('--d',(0.55+Math.random()*1.8)+'s');lights.appendChild(el)}
+const sky=document.getElementById('sky'),ctx=sky.getContext('2d'),snow=document.getElementById('snow'),sctx=snow.getContext('2d');let W,H,particles=[],flakes=[],active=false;
+function resize(){W=sky.width=snow.width=innerWidth;H=sky.height=snow.height=innerHeight;flakes=Array.from({length:Math.min(95,Math.floor(W/5))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.5,v:Math.random()*1.1+.3,dr:(Math.random()-.5)*.5}))}
+addEventListener('resize',resize);resize();
+function burst(x,y){for(let i=0;i<85;i++){let a=Math.random()*Math.PI*2,v=Math.random()*4+1;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:65+Math.random()*35,color:['#ffe28a','#ff5364','#73e8ff','#ffffff','#8cffb6'][Math.floor(Math.random()*5)],r:Math.random()*2+1})}}
+function animate(){ctx.clearRect(0,0,W,H);for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/90);ctx.fillStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;ctx.shadowBlur=0;
+sctx.clearRect(0,0,W,H);sctx.fillStyle='rgba(255,255,255,.8)';for(const f of flakes){f.y+=f.v;f.x+=f.dr;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}if(f.x<0)f.x=W;if(f.x>W)f.x=0;sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,Math.PI*2);sctx.fill()}requestAnimationFrame(animate)}
+animate();
+function showFireworks(){burst(W*.22,H*.24);burst(W*.78,H*.2);setTimeout(()=>burst(W*.5,H*.12),500);setTimeout(()=>burst(W*.34,H*.34),1100);setTimeout(()=>burst(W*.7,H*.38),1700)}
+document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('cover').classList.add('hidden');active=true;showFireworks();setTimeout(showFireworks,2600)});
+document.getElementById('againBtn').addEventListener('click',showFireworks);
+let audioCtx=null;document.getElementById('soundBtn').addEventListener('click',async()=>{try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();[523.25,659.25,783.99,1046.5,783.99].forEach((freq,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.11,audioCtx.currentTime+i*.22+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.22+.48);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.22);o.stop(audioCtx.currentTime+i*.22+.5)})}catch(e){alert('Sound is not available in this browser.')}})
+</script>
+</body></html>
