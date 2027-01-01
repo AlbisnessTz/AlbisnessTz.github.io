@@ -137,8 +137,8 @@ function render(){
   f.append(el("p",{className:"en",textContent:"Malipo 50% kabla ya kuanza, 50% kabla ya kukabidhi. Domain na hosting hulipwa tofauti. Marekebisho mara 2 yamo. (50% upfront, domain and hosting separate, 2 rounds of changes included.)"}));
   const dl=el("dl"); summary().forEach(([a,b])=>dl.append(el("dt",{textContent:a}),el("dd",{textContent:b}))); f.append(dl);
   const msg=["Habari AlbisnessTz, nataka kufanya kazi na wewe.",...summary().map(r=>r.join(": ")),"Bei niliyoona: "+q.main,q.care].filter(Boolean).join("\n");
-  f.append(el("p",{textContent:"Bonyeza hapa chini, kisha bonyeza send kwenye WhatsApp ili nipokee maombi yako. (Press send in WhatsApp so I receive your request.)"}));
-  f.append(el("div",{className:"row"},el("button",{type:"button",textContent:"← Rudi",onclick:()=>{step--;render()}}),el("a",{className:"btn go",id:"send",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener",textContent:"Tuma WhatsApp",onclick:()=>{setTimeout(()=>{location.href="thank-you.html"},1200)}})));
+  f.append(el("p",{textContent:"Bonyeza hapa chini kufungua WhatsApp. Ombi lako halijatumwa mpaka ubonyeze Send ndani ya WhatsApp. (This opens WhatsApp. Your request is not submitted until you press Send there.)"}));
+  f.append(el("div",{className:"row"},el("button",{type:"button",textContent:"← Rudi",onclick:()=>{step--;render()}}),el("a",{className:"btn go",id:"send",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener",textContent:"Tuma WhatsApp",onclick:()=>{}})));
   return;
  }
  f.append(el("h1",{textContent:s.sw}),el("p",{className:"en",textContent:s.en}));
