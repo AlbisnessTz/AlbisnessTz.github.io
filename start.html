@@ -116,6 +116,37 @@ function quote(){
  const scope=p.inc?"Bei hii ni ya kuanzia kwa "+p.inc+" tu. Vipengele vya ziada vina bei yake; bei kamili tutakubaliana kabla ya kuanza. (Starting price for this service only. Extra features are quoted separately.)":"";
  return {main:(starts?"Kuanzia ":"")+main,note,care,scope};
 }
+async function sendEnquiry(button,status,consented){
+ if(!consented){status.textContent="Tafadhali kubali taarifa zako zitumwe kwa barua pepe kwanza. (Please give consent before submitting.)";return}
+ button.disabled=true;button.textContent="Inatuma... / Sending...";
+ status.textContent="Tafadhali subiri. (Please wait.)";
+ const payload={
+  name:d.name||"",
+  phone:d.phone||"",
+  email:d.email||"",
+  project_summary:summary().map(([k,v])=>k+": "+(v||"—")).join("\n"),
+  price_estimate:quote().main,
+  _subject:"New project enquiry — AlbisnessTz",
+  _template:"table",
+  _honey:""
+ };
+ try{
+  const response=await fetch("https://formsubmit.co/ajax/albisnesstz@gmail.com",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(!response.ok||result.success===false){
+   throw new Error(result.message||"Submission was not accepted.");
+  }
+  status.textContent="Ombi lako limewasilishwa kwa barua pepe. Asante! (Your enquiry was submitted by email. Thank you!)";
+  button.textContent="Ombi limetumwa / Submitted";
+ }catch(error){
+  status.textContent="Hatukuweza kuthibitisha utumaji. Jaribu tena au tumia WhatsApp. (We could not confirm submission. Please try again or use WhatsApp.)";
+  button.disabled=false;button.textContent="Jaribu tena / Try again";
+ }
+}
 function summary(){
  const rows=[["Mteja",d.who]];
  if(biz()) rows.push(["Biashara",d.bname],["Aina",d.btype],["Huduma",d.app]); else rows.push(["Taaluma",d.job],["Huduma","Website ya portfolio"]);
@@ -137,8 +168,14 @@ function render(){
   f.append(el("p",{className:"en",textContent:"Malipo 50% kabla ya kuanza, 50% kabla ya kukabidhi. Domain na hosting hulipwa tofauti. Marekebisho mara 2 yamo. (50% upfront, domain and hosting separate, 2 rounds of changes included.)"}));
   const dl=el("dl"); summary().forEach(([a,b])=>dl.append(el("dt",{textContent:a}),el("dd",{textContent:b}))); f.append(dl);
   const msg=["Habari AlbisnessTz, nataka kufanya kazi na wewe.",...summary().map(r=>r.join(": ")),"Bei niliyoona: "+q.main,q.care].filter(Boolean).join("\n");
-  f.append(el("p",{textContent:"Bonyeza hapa chini kufungua WhatsApp. Ombi lako halijatumwa mpaka ubonyeze Send ndani ya WhatsApp. (This opens WhatsApp. Your request is not submitted until you press Send there.)"}));
-  f.append(el("div",{className:"row"},el("button",{type:"button",textContent:"← Rudi",onclick:()=>{step--;render()}}),el("a",{className:"btn go",id:"send",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener noreferrer",textContent:"Fungua WhatsApp"})));
+  f.append(el("p",{textContent:"Chagua njia ya kutuma ombi lako. Unaweza kulituma kwa barua pepe moja kwa moja, au kufungua WhatsApp na kubonyeza Send huko. (Choose how to send your enquiry: submit it by email, or open WhatsApp and press Send.)"}));
+  const consent=el("input",{type:"checkbox",id:"emailConsent"});
+  const consentLabel=el("label",{className:"opt"},consent,el("span",{}, "Ninakubali taarifa nilizojaza zitumwe kupitia FormSubmit.co kwa AlbisnessTz kwa ajili ya kujibu ombi langu.",el("small",{textContent:"I agree that my answers and contact details will be sent through FormSubmit.co to AlbisnessTz so my enquiry can be answered. FormSubmit may process and retain submissions for up to 30 days."})));
+  f.append(consentLabel);
+  const emailStatus=el("p",{className:"err",id:"emailStatus",role:"status","aria-live":"polite"});
+  const emailButton=el("button",{type:"button",className:"go",textContent:"Tuma ombi kwa Email / Send enquiry by email",onclick:()=>sendEnquiry(emailButton,emailStatus,consent.checked)});
+  f.append(emailStatus,el("div",{className:"row"},emailButton,el("a",{className:"btn",id:"send",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener noreferrer",textContent:"Fungua WhatsApp"})));
+  f.append(el("div",{className:"row"},el("button",{type:"button",textContent:"← Rudi",onclick:()=>{step--;render()}})));
   return;
  }
  f.append(el("h1",{textContent:s.sw}),el("p",{className:"en",textContent:s.en}));
@@ -154,7 +191,7 @@ function render(){
  const row=el("div",{className:"row"});
  if(step) row.append(el("button",{type:"button",textContent:"← Rudi",onclick:()=>{save(s);step--;render()}}));
  row.append(el("button",{type:"submit",className:"go",textContent:step===all.length-2?"Ona bei →":"Endelea →"}));
- if(s.fields.some(x=>x.k==="phone")) f.append(el("p",{className:"en",id:"privacy",textContent:"Faragha: taarifa zako hazihifadhiwi kwenye website hii. Zinatumwa kwa AlbisnessTz kupitia WhatsApp pale tu unapobonyeza send, na zinatumika kuandaa bei na kuwasiliana nawe. Ukitaka zifutwe, niambie. (Privacy: this site does not store your answers. They reach AlbisnessTz only when you press send in WhatsApp, and are used to prepare your quote and contact you. Ask any time to have them deleted.)"}));
+ if(s.fields.some(x=>x.k==="phone")) f.append(el("p",{className:"en",id:"privacy",textContent:"Faragha: taarifa zako hazihifadhiwi kwenye website hii. Zitatumwa kwa AlbisnessTz kupitia FormSubmit.co tu ukichagua kutuma ombi kwa Email na kutoa idhini, au kupitia WhatsApp ukifungua programu na kubonyeza Send. FormSubmit.co inaweza kuchakata na kuhifadhi maombi kwa hadi siku 30. Taarifa zitatumika kujibu ombi lako. (Privacy: this site does not store your answers. They are sent to AlbisnessTz through FormSubmit.co only if you choose email submission and consent, or through WhatsApp when you press Send. FormSubmit.co may process and retain submissions for up to 30 days. Your details are used to respond to your enquiry.)"}));
  f.append(el("p",{className:"err",id:"err",role:"alert"}),row);
 }
 function save(s){s.fields.forEach(x=>{const v=f.elements[x.k]?.value.trim();d[x.k]=v||""})}
